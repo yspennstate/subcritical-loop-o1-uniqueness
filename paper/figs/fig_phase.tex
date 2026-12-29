@@ -1,0 +1,29 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+\draw[->] (0,0)--(5.4,0) node[right] {$x$};
+\draw[line width=3pt,red!70!black] (0,0)--(1.090,0);
+\draw[line width=3pt,blue!70] (1.090,0)--(5,0);
+\draw (0,0.12)--(0,-0.12) node[below] {$0$};
+\draw (5,0.12)--(5,-0.12) node[below] {$1$};
+\draw (1.090,0.25)--(1.090,-0.25) node[below] {$x_c$};
+\node[above] at (0.545,0.3) {Theorem~\ref{thm:main}};
+\node[above] at (3.4,0.15) {Hansen--Klausen};
+\node at (2.5,-1.1) {$\Z^3$};
+\end{scope}
+\begin{scope}[xshift=7.3cm,yshift=-1.5cm]
+\draw[->] (0,0)--(3.5,0) node[right] {$x_a$};
+\draw[->] (0,0)--(0,3.5) node[above] {$x_b$};
+\fill[red!12] (0,0) rectangle (3,3);
+\draw[line width=1.4pt] (0.447,0)--(0.447,3);
+\draw[line width=1.4pt] (0,0.447)--(3,0.447);
+\node[below] at (0.447,0) {$x_c$}; \node[left] at (0,0.447) {$x_c$};
+\draw (3,0.08)--(3,-0.08) node[below] {$1$}; \draw (0.08,3)--(-0.08,3) node[left] {$1$};
+\node at (1.9,1.9) {one state};
+\node at (1.6,-0.8) {$\Z^4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Where uniqueness is known. Left: the loop model on $\Z^3$, and with it the toric code on $\Z^3$ at $x=e^{-2|\beta J|}$. Right: the toric code on $\Z^4$ with its two couplings; only the two critical lines are left out. The critical values are placed by the numerical estimates of \cite{FXL,LM}.}
+\label{fig:phase}
+\end{figure}

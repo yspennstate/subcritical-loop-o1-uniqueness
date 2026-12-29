@@ -1,0 +1,18 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw (-3,-3) rectangle (3,3); \node at (2.6,2.65) {$B_r$};
+\draw[dashed] (-1.5,-1.5) rectangle (1.5,1.5); \node at (1.2,1.2) {$B_m$};
+\draw[dotted,thick] (-0.55,-0.55) rectangle (0.55,0.55); \node[below] at (0,-0.55) {$B_\rho$};
+\fill[black!35] (-0.18,-0.18) rectangle (0.18,0.18); \node at (0,0) {\tiny $W$};
+\draw[red!80!black,line width=1.2pt] plot[smooth] coordinates {(-3,1.2) (-2.4,1.5) (-2.2,0.6) (-2.6,0.0) (-1.9,0.1) (-1.5,0.4)};
+\draw[red!80!black,line width=1.2pt] plot[smooth] coordinates {(2.1,-3) (2.4,-2.2) (1.8,-1.8) (2.2,-1.0) (1.5,-0.7)};
+\draw[blue!70,line width=1.2pt] plot[smooth] coordinates {(-1.5,0.4) (-1.0,0.9) (-0.2,1.1) (0.5,0.8) (1.0,0.2) (0.9,-0.5) (1.5,-0.7)};
+\fill (-3,1.2) circle (2pt) node[left] {$g_1$};
+\fill (2.1,-3) circle (2pt) node[below] {$g_2$};
+\fill (-1.5,0.4) circle (2pt) node[above left] {$u$};
+\fill (1.5,-0.7) circle (2pt) node[above right] {$v$};
+\end{tikzpicture}
+\caption{The path from each source is followed until it first enters $B_m$ (red). What is left has the two sources $u,v$ on the boundary of $B_m$ (blue), and its cluster rarely comes near the window $W$.}
+\label{fig:explore}
+\end{figure}

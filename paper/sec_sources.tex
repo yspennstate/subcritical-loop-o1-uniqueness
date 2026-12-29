@@ -1,0 +1,142 @@
+\section{Infinitely many sources}\label{sec:sources}
+
+\phantomsection\label{n:sources}Let $A$ be a set of vertices of $\Z^d$. A Gibbs measure of the loop model with sources $A$ is a probability measure on sets $\eta$ of edges which is carried by $\{\src\eta=A\}$ and under which, for every finite set $F$ of edges and given $\eta\setminus F$, each value of $\eta\cap F$ with $\src\eta=A$ has probability proportional to $x^{|\eta\cap F|}$. A boundary condition in the box $B_N$ fixes the edges outside $E(B_N)$, and only the parities which they leave at the vertices of $\sph_N$ matter. We call the sets of edges of $E(B_N)$ which are then possible \emph{admissible}.
+
+\subsection{One state in the plane above the critical point}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sources}(a)]
+There is a set $\eta^*$ with $\src\eta^*=A$. Let $v_0,v_1,\dots$ be a path which visits every vertex of $\Z^2$ once, and put the edge $v_nv_{n+1}$ into $\eta^*$ when $A\cap\{v_0,\dots,v_n\}$ has an odd number of elements.
+
+Fix $N$ and a boundary condition. Call the unit squares in $B_N$ faces and let $g$ stand for the outside of $B_N$, so that every edge of $E(B_N)$ has two sides, faces or $g$. There is an admissible $\eta_1$ which agrees with $\eta^*$ off the boundary circuit of $B_N$, since paths along the circuit can correct the parities on $\sph_N$. The admissible sets are the sets $\eta_1\triangle\delta S$, where $S$ is a set of faces and $\delta S$ consists of the edges with exactly one side in $S$. \phantomsection\label{n:dual}Put $\sigma_f=-1$ for $f\in S$ and $\sigma_f=1$ otherwise, with $\sigma_g=1$, and let $J_e=-1$ for $e\in\eta_1$ and $J_e=1$ otherwise. An edge $e$ with sides $f$ and $f'$ lies in $\eta_1\triangle\delta S$ exactly when $J_e\sigma_f\sigma_{f'}=-1$. So with $x=e^{-2\beta^*}$ the weight $x^{|\eta|}$ is proportional to $\exp\bigl(\beta^*\sum_eJ_e\sigma_f\sigma_{f'}\bigr)$. This is an Ising model on the faces with couplings of both signs, and $\beta^*<\beta_c$ because $e^{-2\beta_c}=\tanh\beta_c$ in the plane. Its couplings between faces are those of $\eta^*$ whatever the boundary condition is; only the couplings to $g$ depend on it.
+
+Let $p=1-x$, let $\omega$ be a subset of $E(B_N)$, each edge of which is now read as a bond between its two sides, and let $\mathsf C$ be the event that there are spins with $\sigma_g=1$ and $J_e\sigma_f\sigma_{f'}=1$ for all $e\in\omega$. In the random cluster representation of the Ising model with signs \cite{MNS} the configuration $\omega$ has weight
+\[
+p^{|\omega|}(1-p)^{|E(B_N)\setminus\omega|}\,2^{k(\omega)}\,1_{\mathsf C}(\omega),
+\]
+where $k(\omega)$ counts the clusters which do not contain $g$, and given $\omega$ the spins are uniform among those in the definition of $\mathsf C$. Without the factor $1_{\mathsf C}$ this is the random cluster measure $\phi^{\mathrm w}_N$ of the ferromagnet at $\beta^*$, with $q=2$ and wired at $g$. The event $\mathsf C$ is decreasing. Suppose that some bonds have been revealed, with states $\alpha$ under the measure with signs and states $\alpha'\ge\alpha$ under $\phi^{\mathrm w}_N$. By the FKG inequality and monotonicity in the boundary condition \cite{Grimmett}, the conditional law of the other bonds under the first is then stochastically below that under the second. Hence, for two boundary conditions, configurations $\omega$, $\omega'$ and a configuration $\Omega$ with law $\phi^{\mathrm w}_N$ can be built bond by bond with $\omega\cup\omega'\subset\Omega$.
+
+Reveal first the bonds which touch the cluster of $g$ in $\Omega$, until this cluster is complete. The bonds which lead out of it are closed in $\Omega$, hence in $\omega$ and $\omega'$. On the faces outside the cluster, $\omega$ and $\omega'$ now have the same conditional law: the random cluster measure there with free boundary, conditioned on having no cycle with an odd number of negative couplings. So they can be taken equal, and so can the spins on these faces, since each cluster gets its own fair sign. Then the two configurations $\eta$ and $\eta'$ agree on every edge whose two sides are faces outside the cluster. Both sides of an edge of $E(B_n)$ lie in $B_{n+1}$. Therefore the laws of $\eta\cap E(B_n)$ under the two boundary conditions differ in total variation by at most
+\[
+\phi^{\mathrm w}_N\bigl(\text{some face in $B_{n+1}$ is joined to $g$}\bigr)\le C\,n\,e^{-c(N-n)},
+\]
+by the exponential decay of the ferromagnet below $\beta_c$ \cite{ABF,DCT}, which the Simon--Lieb inequality \cite{Simon,Lieb} carries over to the wired measure. The constants depend on $x$ only, not on $A$. So the laws of $\eta\cap E(B_n)$ under any two boundary conditions agree in the limit $N\to\infty$, and there is exactly one Gibbs measure.
+\end{proof}
+
+\subsection{Two states for lines of sources below the critical point}
+
+We prove part (b), first for odd $k$. \phantomsection\label{n:line}Put $k=|F|$ and let $\beta$ be given by $x=\tanh\beta$, so that $\beta<\beta_c$. For even $L$ and large $W$ let $\mathbb T$ be the torus $(\Z/L\Z)\times(\Z/W\Z)^{d-1}$, let us call the first coordinate of a point its time, and let $A_{\mathbb T}=(\Z/L\Z)\times F$, a set of $kL$ points. Let $\mu=\ell^{A_{\mathbb T}}_{\mathbb T,x}$, and let $\corr{\cdot}$ be the Ising expectation on $\mathbb T$ at $\beta$, with spins $s_v$ and $s_B=\prod_{v\in B}s_v$. Let $c_t$ be the set of edges which join the times $t$ and $t+1$, and let $\pi_t(\eta)$ be $|\eta\cap c_t|$ modulo $2$.
+
+Adding up the degrees in $\eta$ of the points of time $t$ gives $\pi_{t-1}+\pi_t\equiv k\equiv1$ modulo $2$. So $\pi_t\equiv\pi_0+t$. Since $\mu$ is invariant under the shift by one unit of time, $\pi_0$ and $\pi_1$ have the same law, and therefore $\mu(\pi_0=0)=\mu(\pi_0=1)=1/2$. Let $\mu^i=\mu(\,\cdot\mid\pi_0=i)$ for $i=0,1$. The shift takes $\mu^0$ to $\mu^1$.
+
+\begin{lemma}\label{lem:lines}
+For all points $u\ne v$ of $\mathbb T$,
+\[
+\mu(u\leftrightarrow v\text{ in }\eta)\le\corr{s_us_v}\,\frac{\corr{s_{A_{\mathbb T}}s_us_v}}{\corr{s_{A_{\mathbb T}}}}
+\le x^{-k}\,4^{W^{d-1}/L}\,\corr{s_us_v}.
+\]
+\end{lemma}
+
+\begin{proof}
+Draw a current $\mathbf n_1$ on $\mathbb T$ with sources $A_{\mathbb T}$ and a current $\mathbf n_2$ without sources. The edges where $\mathbf n_1$ is odd have the law $\mu$, and $\mathbf n_1+\mathbf n_2$ is positive on them. By \eqref{eq:switch}, taken with $\Lambda=\mathbb T$, the set $A_{\mathbb T}\triangle\{u,v\}$ and $\Phi=1$, the probability that $u$ and $v$ are joined where $\mathbf n_1+\mathbf n_2$ is positive equals $\corr{s_us_v}\corr{s_{A_{\mathbb T}}s_us_v}/\corr{s_{A_{\mathbb T}}}$. This gives the first inequality.
+
+For the second we use the transfer matrix in the direction of time. It acts on the functions of the states $\sigma\in\{-1,1\}^{(\Z/W\Z)^{d-1}}$ of one time, and its entries are
+\[
+\mathsf T(\sigma,\sigma')=\exp\Bigl(\beta\bigl(\tfrac12\mathsf H(\sigma)+\sum_y\sigma_y\sigma'_y+\tfrac12\mathsf H(\sigma')\bigr)\Bigr),
+\]
+where $\mathsf H(\sigma)$ is the sum of $\sigma_y\sigma_{y'}$ over the pairs of neighbours. It is symmetric and positive definite. For $G\subset(\Z/W\Z)^{d-1}$ let $\mathsf S_G$ be the diagonal matrix with entries $\prod_{y\in G}\sigma_y$. If $B\subset\mathbb T$ has the sets $B_t$ at the times $t=0,\dots,L-1$, then
+\[
+\corr{s_B}=\frac{\operatorname{tr}(\mathsf N_0\mathsf N_1\cdots\mathsf N_{L-1})}{\operatorname{tr}\mathsf T^L},\qquad\mathsf N_t=\mathsf T^{1/2}\,\mathsf S_{B_t}\,\mathsf T^{1/2}.
+\]
+For $B=A_{\mathbb T}$ every $\mathsf N_t$ equals the symmetric matrix $\mathsf M=\mathsf T^{1/2}\mathsf S_F\mathsf T^{1/2}$. For $B=A_{\mathbb T}\triangle\{u,v\}$ at most two of the $\mathsf N_t$ differ from $\mathsf M$, and each of these has norm at most $\|\mathsf T\|$. H\"older's inequality for the traces of products, then for the eigenvalues of $\mathsf M$, of which there are $2^{W^{d-1}}$, gives, since $L$ is even, when two of them differ
+\[
+|\operatorname{tr}(\mathsf N_0\cdots\mathsf N_{L-1})|\le\|\mathsf T\|^2\operatorname{tr}|\mathsf M|^{L-2}
+\le\|\mathsf T\|^2\,4^{W^{d-1}/L}\bigl(\operatorname{tr}\mathsf M^L\bigr)^{1-2/L},
+\]
+and when only one differs
+\[
+|\operatorname{tr}(\mathsf N_0\cdots\mathsf N_{L-1})|\le\|\mathsf T\|\operatorname{tr}|\mathsf M|^{L-1}
+\le\|\mathsf T\|\,2^{W^{d-1}/L}\bigl(\operatorname{tr}\mathsf M^L\bigr)^{1-1/L}.
+\]
+Since $\operatorname{tr}\mathsf M^L=\corr{s_{A_{\mathbb T}}}\operatorname{tr}\mathsf T^L\ge\corr{s_{A_{\mathbb T}}}\|\mathsf T\|^L$, in both cases
+\[
+\frac{\corr{s_{A_{\mathbb T}}s_us_v}}{\corr{s_{A_{\mathbb T}}}}\le4^{W^{d-1}/L}\,\corr{s_{A_{\mathbb T}}}^{-2/L}.
+\]
+Finally Griffiths' second inequality \cite{Griffiths} gives $\corr{s_{A_{\mathbb T}}}\ge\prod_{j<L/2}\prod_{y\in F}\corr{s_{(2j,y)}s_{(2j+1,y)}}\ge x^{kL/2}$, since the correlation of two neighbours is at least $\tanh\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sources}(b) for odd $k$]
+Take $L=2W^d$, so that $4^{W^{d-1}/L}\le2$. Since $\beta<\beta_c$, the correlations $\corr{s_us_v}$ decay exponentially in the distance $|u-v|_\infty$ on the torus, uniformly in $W$: this is the Simon--Lieb inequality together with the sharpness of the transition \cite{ABF,DCT}. So Lemma~\ref{lem:lines} and $\mu(\pi_0=i)=1/2$ give constants $K,c>0$ with
+\begin{equation}\label{eq:lines}
+\mu^i(u\leftrightarrow v\text{ in }\eta)\le K\,e^{-c|u-v|_\infty},\qquad i=0,1.
+\end{equation}
+Regard $\mathbb T$ as a box around $0$ with opposite sides identified, and let $W\to\infty$ along a subsequence on which $\mu^0$ and $\mu^1$ converge, to $\nu^0$ and $\nu^1$. Both are Gibbs measures with sources $A$, because changing $\eta$ by an even set of edges inside a fixed box does not change $\pi_0$ on a large torus. The bound \eqref{eq:lines} holds for them too, since it holds for connections inside any fixed box. So under both every cluster of $\eta$ is finite, with an exponential tail. Also $\nu^1$ is $\nu^0$ translated by $e_1$. We show that $\nu^0\ne\nu^1$.
+
+For large $R$ let $\mathcal N_R(\eta)$ be the number of clusters of $\eta\cap E(B_R)$ which have an odd number of points of $A$ with time at most $0$, and also points of $A$ with time at least $1$. Let $\mathsf E_1$ be the event that any two points which $\eta$ joins have times less than $L/4$ apart, and $\mathsf E_2$ the event that for every point $a$ of $A_{\mathbb T}$, at time $t\in(-L/2,L/2]$, the cluster of $a$ in $\eta$ stays within distance $r(t)=\max\{R/4,|t|/2\}$ of $a$. By \eqref{eq:lines}, adding up over the possible end points, $\mu^i(\mathsf E_1)\to1$ as $W\to\infty$, and $\mu^i(\mathsf E_2^{\mathsf c})\le\varepsilon_R$ with numbers $\varepsilon_R$ which do not depend on $W$ and tend to $0$ as $R\to\infty$.
+
+On $\mathsf E_1\cap\mathsf E_2$ we have $\pi_0\equiv\mathcal N_R$ modulo $2$. Indeed, by $\mathsf E_1$ the times of a cluster $C$ of $\eta$ can be read as integers in an interval of length less than $L/2$. We take it inside $(-L/2,L/2]$, unless $C$ passes the time $L/2$, and then among the positive integers, so that such a cluster has no point at a time at most $0$. Now $C$ has an edge in $c_0$ only if it meets the times $0$ and $1$. Adding up the degrees of the points of $C$ with time at most $0$ shows that the number of edges of $C$ in $c_0$ has the parity of the number of points of $A$ in $C$ with time at most $0$. As $C$ has an even number of points of $A$, this number of edges is odd only if $C$ has an odd number of points of $A$ on each side. Hence $\pi_0$ is the number of clusters of this kind modulo $2$. Suppose that $C$ has a point $a$ of $A$ at a time $t\le0$ and also a point at a time at least $1$. If $|t|\ge R/2$ then $r(t)=|t|/2$, and $C$ would stay at negative times. So $|t|<R/2$ and $r(t)=R/4$, and if $F\subset[-R/4,R/4]^{d-1}$ then $C\subset B_{3R/4}$. Therefore the clusters of this kind are those which $\mathcal N_R$ counts.
+
+It follows that $\mu^i(\mathcal N_R\not\equiv i)\le\mu^i(\mathsf E_1^{\mathsf c})+\mu^i(\mathsf E_2^{\mathsf c})$, where the congruence is modulo $2$. The number $\mathcal N_R$ depends on the edges of $E(B_R)$ only, so $\nu^i(\mathcal N_R\not\equiv i)\le\varepsilon_R$. Take $R$ with $\varepsilon_R<1/2$. Then $\nu^0(\mathcal N_R$ is even$)>1/2>\nu^1(\mathcal N_R$ is even$)$.
+\end{proof}
+
+\input{figs/fig_dimer.tex}
+
+The two states are two ways of pairing the sources. For one line it is easiest to see this at small $x$. \phantomsection\label{n:dimer}For $i=0,1$ let $\eta^{(i)}$ consist of the edges from $je_1$ to $(j+1)e_1$ with $j\equiv i$ modulo $2$. A stretch of the line which is paired the other way leaves a source over at each of its ends, and the path which joins these two costs a factor $x$ for every edge, so the walls between the two pairings are confined. The exact values in Figure~\ref{fig:dimer}, computed with $\eta^{(0)}$ and $\eta^{(1)}$ as boundary conditions, show how the difference between them changes with $x$ in small squares.
+
+\subsection{An even number of lines}
+
+Now let $k$ be even, with the notation of the last subsection. As $\pi_{t-1}+\pi_t\equiv k\equiv0$ modulo $2$, all the $\pi_t(\eta)$ are equal. \phantomsection\label{n:pieven}Call their value $\pi(\eta)$ and let $\mu^i=\mu(\,\cdot\mid\pi=i)$ for $i=0,1$. Both measures are invariant under the shift in time. One of the two values can be very unlikely. For two neighbouring lines and small $x$ the cheapest configurations pair neighbouring points of $A_{\mathbb T}$, along the two lines or across them. There are exponentially many such pairings in $L$, and only the two staggered ones, with no edge across and the two lines out of step, have $\pi=1$. So the constant in Lemma~\ref{lem:lines} would grow with $L$, and the argument uses that $x$ is small.
+
+In what follows $|u-v|_1$ is the distance of $u$ and $v$ in the graph $\mathbb T$, and $L=2W^d$ as before.
+
+\begin{lemma}\label{lem:even}
+Let $0<x\le\frac12(4d)^{-3k/2-1}$. For all points $u\ne v$ of $\mathbb T$ and $i=0,1$,
+\[
+\mu^i(u\leftrightarrow v\text{ in }\eta)\le4(4d)^{k/2}x^{-k}\,2^{-|u-v|_1}+C\,W^{d-1}2^{-L/2},
+\]
+with $C$ depending on $d$, $k$ and $x$ only.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:ZB}For a set $B$ of points of $\mathbb T$ let $Z(B)=\sum_{\src\eta=B}x^{|\eta|}$, so that $\corr{s_B}=Z(B)/Z(\emptyset)$, and let $Z_i(B)$ be the part of the sum with $|\eta\cap c_{L-1}|\equiv i$ modulo $2$, where the time of a point is read modulo $L$.
+
+\emph{The correlation of the sources.} A set $\eta$ with sources $\{u,v\}$ contains a self-avoiding path from $u$ to $v$, and the rest of it is even. Hence $\corr{s_us_v}$ is at most the sum of $x^{|\gamma|}$ over these paths, and $\corr{s_us_v}\le2(2dx)^{|u-v|_1}$ and $\sum_{v\ne u}\corr{s_us_v}\le4dx$. Let $B$ have $2m$ points and $a\in B$. In a current with sources $B$ the point $a$ is joined to another point $b$ of $B$, so \eqref{eq:switch} gives $\corr{s_B}\le\sum_{b\in B\setminus\{a\}}\corr{s_as_b}\corr{s_{B\setminus\{a,b\}}}$. By induction $\corr{s_B}\le(4dx)^m$. In particular $\corr{s_{A_{\mathbb T}}}\le(4dx)^{kL/2}$.
+
+\emph{The two values of $\pi$.} Pair the points of each line of $A_{\mathbb T}$ by the edges from $(2j,y)$ to $(2j+1,y)$, or by those from $(2j+1,y)$ to $(2j+2,y)$, taking the first choice for a number of lines which is $i$ modulo $2$. This gives a set $\eta_i$ with sources $A_{\mathbb T}$, with $kL/2$ edges and $\pi=i$. The sets $\eta_i\triangle E$, with $E$ even and $\pi(E)=0$, have the same sources and the same $\pi$, and at most $kL/2+|E|$ edges. So $Z_i(A_{\mathbb T})\ge x^{kL/2}Z_0(\emptyset)$. Now $Z_0(\emptyset)-Z_1(\emptyset)$ is, up to a positive factor, the partition function of the Ising model with the couplings on $c_{L-1}$ reversed, so $Z_0(\emptyset)\ge Z(\emptyset)/2$. With the last paragraph this gives
+\[
+\mu(\pi=i)=\frac{Z_i(A_{\mathbb T})}{Z(A_{\mathbb T})}\ge\frac{x^{kL/2}}{2\corr{s_{A_{\mathbb T}}}}\ge\tfrac12(4d)^{-kL/2},
+\]
+and also $\corr{s_{A_{\mathbb T}}}\ge x^{kL/2}$.
+
+\emph{Moving two sources.} Let $B=A_{\mathbb T}\triangle\{u,v\}$ and $\Theta=2(4d)^{k/2}$. We may take $u=(0,y)$ and $v=(h,y')$ with $0\le h\le L/2$. We claim that
+\begin{equation}\label{eq:move}
+Z_i(B)\le x^{-k}\Theta^{h+1}Z_i(A_{\mathbb T}),\qquad i=0,1.
+\end{equation}
+Let $(\mathsf Uf)(\sigma)=f(-\sigma)$ and $\mathsf Q_i=(1+(-1)^i\mathsf U)/2$. Inserting $\mathsf U$ at the end of the product of the $\mathsf N_t$ reverses the couplings on $c_{L-1}$, so that $Z_i(B)/Z(\emptyset)=\operatorname{tr}(\mathsf N_0\cdots\mathsf N_{L-1}\mathsf Q_i)/\operatorname{tr}\mathsf T^L$. Here $\mathsf U$ commutes with $\mathsf T$, and $\mathsf U\mathsf S_G=(-1)^{|G|}\mathsf S_G\mathsf U$. Since $k$ is even, $\mathsf M$ commutes with $\mathsf U$. Let $\mathsf M_i$ be $\mathsf M$ on the range of $\mathsf Q_i$, of dimension $2^{n-1}$ with $n=W^{d-1}$. Then $\operatorname{tr}\mathsf M_i^L=\mu(\pi=i)\operatorname{tr}\mathsf M^L$. Let $h\ge1$. Two of the $\mathsf N_t$ differ from $\mathsf M$, namely $\mathsf N_0$ and $\mathsf N_h$. Both have norm at most $\|\mathsf T\|$, each anticommutes with $\mathsf U$, and between them stands $\mathsf M^{h-1}$. So H\"older's inequality for the $L-1-h$ factors $\mathsf M_i$ which remain gives
+\[
+\frac{Z_i(B)}{Z_i(A_{\mathbb T})}\le\frac{\|\mathsf T\|^2\,\|\mathsf M\|^{h-1}\operatorname{tr}|\mathsf M_i|^{L-1-h}}{\operatorname{tr}\mathsf M_i^L}
+\le\|\mathsf T\|^2\,\|\mathsf M\|^{h-1}\,2^{n(h+1)/L}\bigl(\operatorname{tr}\mathsf M_i^L\bigr)^{-(h+1)/L}.
+\]
+Use $\|\mathsf M\|^L\le\operatorname{tr}\mathsf M^L=\corr{s_{A_{\mathbb T}}}\operatorname{tr}\mathsf T^L$ and $\operatorname{tr}\mathsf T^L\ge\|\mathsf T\|^L$. The right side is at most $\corr{s_{A_{\mathbb T}}}^{-2/L}\,\mu(\pi=i)^{-(h+1)/L}\,2^{n(h+1)/L}$, and \eqref{eq:move} follows from the bounds above, as $n+1\le L$. If $h=0$, only $\mathsf N_0$ differs from $\mathsf M$; it commutes with $\mathsf U$, and in the same way the quotient is at most $\|\mathsf T\|\,2^{n/L}(\operatorname{tr}\mathsf M_i^L)^{-1/L}\le x^{-k}\Theta$.
+
+\emph{Switching.} Take $\mathbf n_1$ with sources $A_{\mathbb T}$ and $\mathbf n_2$ without sources, and write $\pi(\mathbf n)$ for the parity of the sum of $\mathbf n$ over $c_{L-1}$. In the proof of the switching lemma a path $K$ from $u$ to $v$ is chosen in the multigraph of $\mathbf n_1+\mathbf n_2$, and is moved from one current to the other. This keeps $\pi(\mathbf n_1)+\pi(\mathbf n_2)$, so the pairs with $\pi(\mathbf n_1)=i$ and $\pi(\mathbf n_2)=0$ go to pairs for which $(\pi(\mathbf n_1),\pi(\mathbf n_2))$ is $(i,0)$ or $(1-i,1)$. The pairs with $\pi(\mathbf n_2)=1$ we estimate as they are. Hence $\mu^i(u\leftrightarrow v)$ is at most
+\[
+\frac{Z_i(B)}{Z_i(A_{\mathbb T})}\,\frac{Z_0(\{u,v\})}{Z(\emptyset)}+\frac{Z_{1-i}(B)}{Z_i(A_{\mathbb T})}\,\frac{Z_1(\{u,v\})}{Z(\emptyset)}+\frac{Z_1(\emptyset)}{Z(\emptyset)}.
+\]
+The first term is at most $x^{-k}\Theta^{h+1}\corr{s_us_v}\le2\Theta x^{-k}(2dx\Theta)^{|u-v|_1}$, since $h\le|u-v|_1$, and $2dx\Theta\le\frac12$. A set counted in $Z_1(\emptyset)$ is a union of cycles without common edges, and a set counted in $Z_1(\{u,v\})$ is such a union together with a path from $u$ to $v$. One of these pieces meets $c_{L-1}$ an odd number of times. If it is the path, the path goes the long way round, so it has at least $L-h\ge L/2$ edges, and if it is a cycle it has at least $L$. Therefore
+\[
+\frac{Z_1(\{u,v\})}{Z(\emptyset)}\le4W^{d-1}(2dx)^{L/2},\qquad\frac{Z_1(\emptyset)}{Z(\emptyset)}\le2W^{d-1}(2dx)^L.
+\]
+In the second term $Z_{1-i}(B)/Z_i(A_{\mathbb T})$ is at most $x^{-k}\Theta^{h+1}Z_{1-i}(A_{\mathbb T})/Z_i(A_{\mathbb T})$, by \eqref{eq:move}, and hence at most $2(4d)^{kL/2}x^{-k}\Theta^{L/2+1}$. Since $2dx\,(4d)^k\Theta\le\frac12$, the second and third terms together are at most $C\,W^{d-1}2^{-L/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sources}(b) for even $k$]
+Let $\nu^0$ and $\nu^1$ be limits of $\mu^0$ and $\mu^1$ along a subsequence of $W$. As before they are Gibbs measures with sources $A$, and they are invariant under the translations by $e_1$, and by Lemma~\ref{lem:even}, $\nu^i(u\leftrightarrow v)\le4(4d)^{k/2}x^{-k}\,2^{-|u-v|_1}$. The torus has fewer than $L^2$ points, so the second term of the lemma, added over all pairs, still tends to $0$. Hence $\mu^i(\mathsf E_1)\to1$ and $\limsup\mu^i(\mathsf E_2^{\mathsf c})\le\varepsilon_R$ for the events in the proof for odd $k$. A cluster of $\eta$ has an even number of points of $A_{\mathbb T}$, so $\pi\equiv\mathcal N_R$ modulo $2$ on $\mathsf E_1\cap\mathsf E_2$ by the argument given there. Hence $\nu^i(\mathcal N_R\not\equiv i)\le\varepsilon_R$, and $\nu^0\ne\nu^1$.
+\end{proof}
+
+\subsection{Higher dimensions near $x=1$}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sources}(c)]
+For $d\ge3$ the even sets are the coboundaries of spins on the $(d-2)$-cells of the dual lattice, and the model above becomes a lattice gauge theory with couplings of both signs: every dual $(d-1)$-cell carries $\pm\beta^*$ times the product of the $2(d-1)$ spins on its faces. A $(d-2)$-cell lies on four $(d-1)$-cells, two $(d-2)$-cells lie on at most one common such cell, and hence one spin is influenced by at most $4(2d-3)$ others, each by at most $\tanh\beta^*=(1-x)/(1+x)$. The assumption on $x$ says that $4(2d-3)\tanh\beta^*<1$. This is Dobrushin's condition \cite{Dob68}, and it gives the decay at once. Couple the two measures for two boundary conditions by running their heat bath dynamics together, one spin at a time, with the two new values coupled optimally, and take a limit of time averages. Away from the boundary the couplings agree, so in this coupling \[\mathsf P(\sigma_c\neq\sigma'_c)\le\tanh\beta^*\sum_{c'}\mathsf P(\sigma_{c'}\neq\sigma'_{c'}),\] the sum over the neighbours of $c$. Hence $\mathsf P(\sigma_c\neq\sigma'_c)\le\bigl(4(2d-3)\tanh\beta^*\bigr)^k$ if $c$ is $k$ steps from the boundary. The state of an edge inside is the same function of the spins for both boundary conditions, and there is one measure.
+\end{proof}
+
+Theorems 4.1 and 4.2 of \cite{HK} concern $x>x_c$ and finitely many sources in the bulk. Part (a) gives their uniqueness statement in the plane for every set of sources, with a bound in total variation in place of ratio weak mixing. It also gives one random current measure with sources $A$, since given the parities the numbers on the edges are independent.

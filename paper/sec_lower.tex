@@ -1,0 +1,76 @@
+\section{Proof of Theorem \ref{thm:lower}}\label{sec:lower}
+
+Fix $\beta<\beta_c$ again, and let $\phi$ be the random cluster measure on $\Z^d$ with $p=2x/(1+x)$ and cluster weight $2$, the limit of the measures $\phi_{B_M,p}$.
+
+\subsection{Pivotal edges}
+\phantomsection\label{n:piv}Let $G$ be a finite graph, $e=\{u,v\}$ an edge of $G$ and $a,b$ two vertices of a connected component of $G$, with $a,b,u,v$ distinct. Let $\mathsf P_e$ be the event that $e$ is open and that $a$ and $b$ are joined by $\omega$ but not by $\omega\setminus\{e\}$. We say that $e$ is \emph{pivotal} on this event.
+
+\begin{lemma}\label{lem:piv}
+For every $x\in(0,1)$ and $p=2x/(1+x)$,
+\[
+\ell^{\{a,b\}}_{G,x}(e\in\eta)-\ell^\emptyset_{G,x}(e\in\eta)\ge\frac1{1+x}\,\frac{\phi_{G,p}(\mathsf P_e)}{\phi_{G,p}(a\leftrightarrow b)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Give the edges separate weights $x_f=\tanh\beta_f$, and let $\sigma_e=\sigma_u\sigma_v$. The derivative in $x_e$ of $\log Z^A_G$ is $\ell^A_{G,x}(e\in\eta)/x_e$, the derivative in $\beta_e$ of $\corr{\sigma_A}_G=Z^A_G/Z^\emptyset_G$ is $\corr{\sigma_A\sigma_e}_G-\corr{\sigma_A}_G\corr{\sigma_e}_G$, and $dx_e/d\beta_e=1-x_e^2$. With $A=\{a,b\}$ and all weights equal to $x$ this gives
+\begin{equation}\label{eq:diff}
+\ell^{\{a,b\}}_{G,x}(e\in\eta)-\ell^\emptyset_{G,x}(e\in\eta)=\frac{x}{1-x^2}\cdot\frac{\corr{\sigma_a\sigma_b\sigma_e}_G-\corr{ab}_G\corr{\sigma_e}_G}{\corr{ab}_G} .
+\end{equation}
+In the random cluster representation $\corr{\sigma_B}_G=\phi_{G,p}(\mathsf F_B)$. For $B=\{a,b,u,v\}$ the event $\mathsf F_B$ is the union of the disjoint events $\{a\leftrightarrow b,\ u\leftrightarrow v\}$ and $\mathsf X$, where $\mathsf X$ says that $a\not\leftrightarrow b$ and that $u$ and $v$ lie one in the cluster of $a$ and the other in the cluster of $b$. By the FKG inequality $\phi_{G,p}(a\leftrightarrow b,\,u\leftrightarrow v)\ge\phi_{G,p}(a\leftrightarrow b)\,\phi_{G,p}(u\leftrightarrow v)$. Hence
+\[
+\corr{\sigma_a\sigma_b\sigma_e}_G-\corr{ab}_G\corr{\sigma_e}_G\ge\phi_{G,p}(\mathsf X).
+\]
+If $\omega\in\mathsf P_e$, then $\omega\setminus\{e\}\in\mathsf X$. The map $\omega\mapsto\omega\setminus\{e\}$ is injective on $\mathsf P_e$ (Figure~\ref{fig:pivot}), and it multiplies the weight of the configuration by $2(1-p)/p=(1-x)/x$, since the edge is closed and a cluster is split in two. So $\phi_{G,p}(\mathsf X)\ge\frac{1-x}{x}\,\phi_{G,p}(\mathsf P_e)$, and the claim follows from \eqref{eq:diff}.
+\end{proof}
+
+\input{figs/fig_pivot.tex}
+
+\subsection{Making an edge pivotal}
+\phantomsection\label{n:sep}Say that a vertex $z\ne a,b$ \emph{separates} $a$ and $b$ if $a\leftrightarrow b$ in $\omega$ and every open path from $a$ to $b$ passes through $z$. Let $Q_z=z+[-2,2]^d$ and let $e_z$ be the edge from $z$ to $z+e_1$.
+
+\begin{lemma}\label{lem:surgery}
+There is $c_4>0$, depending on $d$ and $x$, such that whenever $Q_z\subset B_M$ and $a,b\in B_M\setminus Q_z$,
+\[
+\phi_{B_M,p}(\mathsf P_{e_z})\ge c_4\,\phi_{B_M,p}(z\text{ separates }a\text{ and }b).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E_Q$ be the set of edges of $B_M$ with at least one end in $Q_z$, and $\omega'=\omega\setminus E_Q$. Call two edges $\{p_a,q_a\}$ and $\{p_b,q_b\}$ \emph{suitable} for $\omega'$ if $p_a,p_b\notin Q_z$, $q_a,q_b\in Q_z$, $q_a\ne q_b$, $\omega'$ joins $a$ to $p_a$ and $b$ to $p_b$, and it does not join $p_a$ to $p_b$. If $z$ separates $a$ and $b$, there are suitable edges: take a self-avoiding open path from $a$ to $b$, the edge by which it first enters $Q_z$ and the edge by which it last leaves $Q_z$. Here $q_a\ne q_b$, because the path visits $z$ between them and $z$ is not on the surface of $Q_z$; and $\omega'$ cannot join $p_a$ to $p_b$, as that would give a path from $a$ to $b$ which avoids $z$.
+
+For each $\omega'$ which has suitable edges, fix such a pair. The graph of $Q_z$ is 2-connected, so by Menger's theorem it contains two paths with no common vertex which join $\{q_a,q_b\}$ to $\{z,z+e_1\}$. Let $\omega_Q\subset E_Q$ consist of the two suitable edges, the edges of the two paths and $e_z$. Then $\omega'\cup\omega_Q\in\mathsf P_{e_z}$: it joins $a$ to $b$ through $e_z$, and without $e_z$ the cluster of $a$ reaches only one of the two paths and the cluster of $b$ only the other (Figure~\ref{fig:surgery}). Given $\omega'$, each configuration on $E_Q$ has probability at least $\min\{x,(1-x)/(1+x)\}^{|E_Q|}$, because an edge is open, given all the others, with probability $p$ or $x$. Since $|E_Q|\le 2d\,5^d$, the lemma follows.
+\end{proof}
+
+\input{figs/fig_surgery.tex}
+
+\subsection{Places which a long connection has to pass}
+\phantomsection\label{n:cone}Let $L$ be a positive integer. The Ornstein--Zernike theory of \cite{CIV08} describes the cluster $\mathcal C_0$ of $0$, given that it contains $Le_1$. A vertex $v\in\mathcal C_0$ is a \emph{cone point} if $\mathcal C_0\subset(v+\mathcal Y)\cup(v-\mathcal Y)$, where $\mathcal Y=\{y:y_1\ge\lambda|y|\}$ is a cone around $e_1$ with a suitable $\lambda\ge1/\sqrt2$. A cone point with $0<v_1<L$ separates $0$ and $Le_1$: it is the only vertex of $\mathcal C_0$ whose first coordinate is $v_1$, and every path from $0$ to $Le_1$ has such a vertex.
+
+\begin{lemma}\label{lem:many}
+\phantomsection\label{n:many}There are $\delta_1>0$ and $c_5>0$ such that for every large $L$ there is $z\in\Z^d$ with $\delta_1L\le z_1\le(1-\delta_1)L$ and $|z|_\infty\le L$ with
+\[
+\phi\bigl(z\text{ separates }0\text{ and }Le_1\bigm| 0\leftrightarrow Le_1\bigr)\ge c_5\,L^{-(d-1)/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+All probabilities in this proof are conditional on $0\leftrightarrow Le_1$. First, there are $c_6,c_7>0$ such that with probability at least $1-e^{-c_7L}$ the cluster $\mathcal C_0$ has at least $c_6L$ cone points $v$ with $0<v_1<L$ (Figure~\ref{fig:cone}); this is the lower bound on the number of irreducible pieces in \cite{CIV08}, in the form stated in \cite[Section 4]{OV}. They have distinct first coordinates. So with $\delta_1=c_6/4$, at least $c_6L/4$ of them have $\delta_1L\le v_1\le(1-\delta_1)L$ when $L$ is large. Second, $\mathcal C_0$ stays within distance $C_1\log L$ of the path through the steps of an effective random walk, with probability tending to $1$, and the transverse part of that path, divided by $\sqrt L$, converges to a Brownian bridge \cite[(1.10) and Theorem C]{CIV08}. Hence there is $C_2$ such that with probability at least $3/4$ every $v\in\mathcal C_0$ with $0\le v_1\le L$ is within $C_2\sqrt L$ of the first coordinate axis. The assumption of \cite{CIV08}, exponential decay of the wired connectivities in boxes, holds for cluster weight $2$ at every $\beta<\beta_c$, as noted there.
+
+Let $\mathcal R$ be the set of $z\in\Z^d$ with $\delta_1L\le z_1\le(1-\delta_1)L$ and distance at most $C_2\sqrt L$ from the axis. It has at most $CL^{(d+1)/2}$ points. By what was just said, the expected number of $z\in\mathcal R$ which separate $0$ and $Le_1$ is at least $c_6L/8$. So one of the points of $\mathcal R$ separates them with probability at least $c_6L/(8|\mathcal R|)$.
+\end{proof}
+
+\input{figs/fig_cone.tex}
+
+\subsection{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $L=\lceil 2(N+3)/\delta_1\rceil$, take $z$ as in Lemma~\ref{lem:many}, and put $a=-z$ and $b=Le_1-z$. Both are outside $B_{N+2}$. By translation invariance, $\phi(0\text{ separates }a\text{ and }b\mid a\leftrightarrow b)\ge c_5L^{-(d-1)/2}$. As $M\to\infty$, the probabilities under $\phi_{B_M,p}$ of $a\leftrightarrow b$ and of the event that $0$ separates $a$ and $b$ tend to those under $\phi$, since a cluster reaches far with an exponentially small probability, uniformly in $M$. So Lemma~\ref{lem:piv}, applied to the edge $e=e_0$, and Lemma~\ref{lem:surgery} give
+\[
+\liminf_{M\to\infty}\Bigl(\ell^{\{a,b\}}_{B_M,x}(e\in\eta)-\ell^\emptyset_{B_M,x}(e\in\eta)\Bigr)\ge\frac{c_4c_5}{1+x}\,L^{-(d-1)/2}.
+\]
+Given the part of $\eta$ outside $E(B_N)$, the part inside has, under $\ell^{\{a,b\}}_{B_M,x}$, the law $\ell^A_{B_N,x}$, where $A\subset\sph_N$ is the set of vertices of odd degree of the outer part. So $\ell^{\{a,b\}}_{B_M,x}(e\in\eta)$ is an average of $\ell^A_{B_N,x}(e\in\eta)$ over even sets $A\subset\sph_N$, and it is at most the largest of them. The second term tends to $\lm(e\in\eta)$. Hence
+\[
+\max_A\ell^A_{B_N,x}(e\in\eta)-\lm(e\in\eta)\ge\frac{c_4c_5}{1+x}\,L^{-(d-1)/2},
+\]
+and $L$ is at most a constant times $N$.
+\end{proof}

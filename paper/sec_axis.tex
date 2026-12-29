@@ -1,0 +1,53 @@
+\section{A line of larger weights}\label{sec:axis}
+
+\phantomsection\label{n:axis}Let $x=\tanh\beta<x_c$ and $x<y=\tanh\beta'<1$. In this section the edges of the first coordinate axis $\mathsf L=\Z e_1$ have the weight $y$ and all other edges the weight $x$. The loop model and its Gibbs measures are defined as before, with these weights. Let $\corr{\cdot}'$ be the Ising state on $\Z^d$ with the coupling $\beta'$ on the edges of $\mathsf L$ and $\beta$ on all others; it is the only Gibbs state \cite{OV}. Currents and the identity \eqref{eq:switch} are used with these couplings. Write $\xi_1=\xi(e_1)$. The limit
+\[
+\xi'=-\lim_{n\to\infty}\frac1n\log\corr{0\,(ne_1)}'
+\]
+exists and is positive, and Griffiths' inequalities give $\corr{0\,(ne_1)}'\le e^{-\xi' n}$ and $\xi'\le\xi_1$. We use two results of Ott and Velenik \cite[Theorems~1.1--1.3]{OV}, which for two states per site are statements about $\corr{\cdot}'$. First, $\xi'<\xi_1$ for every $y>x$ if $d=2$ or $d=3$, and for all $y$ above a number smaller than $1$ if $d\ge4$. Second, if $\xi'<\xi_1$ then there is $c_0>0$ with
+\begin{equation}\label{eq:purexp}
+\corr{0\,(ne_1)}'\ge c_0\,e^{-\xi' n},\qquad n\ge1.
+\end{equation}
+So the statements of Theorem~\ref{thm:axis} about the loop model follow from the next proposition.
+
+\begin{proposition}\label{prop:axis}
+If $\xi'<\xi_1$, the loop model with these weights has at least two Gibbs measures.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{n:axispf}Put $\Delta=\xi_1-\xi'>0$. For $N\ge1$ let $a=-Ne_1$ and $b=Ne_1$, and let $\Lambda$ be a box so large that $\corr{ab}'_\Lambda\ge c_0e^{-2\xi' N}/2$. Let $\mu^1_N$ be the loop model on $\Lambda$ with sources $\{a,b\}$ and $\mu^0_N$ the loop model on $\Lambda$ without sources. Take limits $\mu^1$ and $\mu^0$ along a subsequence of $N$. Both are Gibbs measures, since $a$ and $b$ leave every finite set.
+
+\emph{Correlations off the line.} Write $z=(z_1,z_\perp)$ and let $r=|z_\perp|_\infty\ge1$. Every path from $z$ to $a$ meets $\mathsf L$, and Lieb's inequality \cite{Lieb} gives
+\[
+\corr{za}'\le\sum_{m\in\mathsf L}\corr{zm}\,\corr{ma}'.
+\]
+The first factor is computed without the edges of $\mathsf L$, so by Griffiths' inequalities it is at most the correlation $\corr{zm}$ of the model with all couplings $\beta$. There $\corr{zm}\le e^{-\xi(z-m)}$, and $\xi(v)\ge\xi_1|v|_\infty$ because $\xi$ is a norm with the symmetries of the lattice. With $m=(z_1-k)e_1$ the distance from $m$ to $a$ is at least $z_1+N-|k|$, so
+\[
+\corr{za}'\le e^{-\xi'(N+z_1)}\sum_{k\in\Z}e^{\xi'|k|-\xi_1\max(|k|,r)}\le C\,r\,e^{-\Delta r}\,e^{-\xi'(N+z_1)},
+\]
+where $C$ depends on $\xi'$ and $\xi_1$ only. In the same way $\corr{zb}'\le C\,r\,e^{-\Delta r}\,e^{-\xi'(N-z_1)}$.
+
+\emph{With sources.} Let $\mathbf n_1$ and $\mathbf n_2$ be independent currents on $\Lambda$ with sources $\{a,b\}$ and $\emptyset$. By \eqref{eq:switch}, the probability that $a$ and $z$ are joined where $\mathbf n_1+\mathbf n_2$ is positive equals $\corr{az}'_\Lambda\corr{zb}'_\Lambda/\corr{ab}'_\Lambda$. The set $\eta$ of edges where $\mathbf n_1$ is odd has the law $\mu^1_N$. Hence
+\begin{equation}\label{eq:pinned}
+\mu^1_N\bigl(a\leftrightarrow z\text{ in }\eta\bigr)\le\frac{2C^2}{c_0}\,r^2e^{-2\Delta r}.
+\end{equation}
+For integers $K,L\ge1$ let $\mathsf E$ be the event that $\eta$ has a path which stays in the set $\{z:|z_1|\le L,\ |z_\perp|_\infty\le K\}$ and goes from its face $z_1=-L$ to its face $z_1=L$. Let $N>L$. Under $\mu^1_N$ the set $\eta$ has a path from $a$ to $b$. If this path has no vertex with $|z_1|\le L$ and $|z_\perp|_\infty>K$, then $\mathsf E$ occurs. Summing \eqref{eq:pinned} over such vertices gives
+\[
+\mu^1_N(\mathsf E^c)\le C'L\,e^{-\Delta K}.
+\]
+
+\emph{Without sources.} If $\mathsf E$ occurs, a point $u$ of one face is joined by $\eta$ to a point $v$ of the other. For two independent currents without sources, \eqref{eq:switch} says that $u$ and $v$ are joined with probability $(\corr{uv}'_\Lambda)^2$. So $\mu^0_N(u\leftrightarrow v\text{ in }\eta)\le(\corr{uv}')^2$. By Griffiths' inequalities,
+\[
+e^{-2\xi' L}\ge\corr{(-Le_1)(Le_1)}'\ge x^{2(d-1)K}\,\corr{uv}',
+\]
+since $u$ and $v$ are within $(d-1)K$ edges of the ends of this segment. Each face has $(2K+1)^{d-1}$ points, and therefore
+\[
+\mu^0_N(\mathsf E)\le(2K+1)^{2(d-1)}\,x^{-4(d-1)K}\,e^{-4\xi' L}.
+\]
+
+Now let $K$ be the integer part of $2\Delta^{-1}\log L$. Then $\mu^1_N(\mathsf E^c)$ tends to $0$ as $L\to\infty$, uniformly in $N>L$, and so does $\mu^0_N(\mathsf E)$, because $\xi'>0$. The event $\mathsf E$ depends on finitely many edges. Hence $\mu^1(\mathsf E)$ tends to $1$ and $\mu^0(\mathsf E)$ tends to $0$, and the two measures differ.
+\end{proof}
+
+\begin{proof}[Proof of the statement on the toric code]
+Here $d=3$, and $\beta$ is now the inverse temperature of the code, so that $x=e^{-2\beta J}$ and $y=e^{-2\beta J'}$. Let $\mu$ be $\mu^0$ or $\mu^1$, taken as the law of the set of plaquettes with sign $-1$, let the signs of the $A_v$ be independent with means $\tanh\beta J_v$, and let $\nu$ be the joint law. It satisfies \eqref{eq:quasi}. Define $\psi$ on a Pauli product which is a phase times a product of terms as that phase times the integral of the same product of signs against $\nu$, and let $\psi$ vanish on all other Pauli products. This is a state, because it is $\nu$ applied to the average of an observable over conjugation by the terms, and the computation which gave \eqref{eq:quasi}, read backwards, shows that it is $\beta$-KMS. The two choices of $\mu$ give two states.
+\end{proof}

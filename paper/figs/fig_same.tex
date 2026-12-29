@@ -1,0 +1,38 @@
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=6.2cm,xlabel={$N$},ylabel={$\Delta'_N$},ymode=log,legend pos=south west]
+\addplot[blue!75,mark=*] coordinates {(1,0.037139591) (2,0.0016753793) (3,7.9774067e-05) (4,4.0797969e-06) (5,2.2380679e-07) (6,1.3080373e-08) (7,8.0723782e-10) (8,5.2119057e-11) (9,3.4909185e-12) (10,2.408505e-13)};
+\addlegendentry{$\beta=0.20$}
+\addplot[red!75!black,mark=square*] coordinates {(1,0.074590562) (2,0.0084061548) (3,0.0011025487) (4,0.00016697776) (5,2.8508531e-05) (6,5.3352596e-06) (7,1.0683415e-06) (8,2.2484222e-07) (9,4.9121664e-08) (10,1.1045858e-08)};
+\addlegendentry{$\beta=0.30$}
+\addplot[black,mark=triangle*] coordinates {(1,0.09321213) (2,0.014769734) (3,0.0029277073) (4,0.00070048658) (5,0.00019302265) (6,5.8719945e-05) (7,1.9133005e-05) (8,6.5476434e-06) (9,2.3241109e-06) (10,8.4864392e-07)};
+\addlegendentry{$\beta=0.35$}
+\end{axis}
+\end{tikzpicture}
+}
+\caption{The difference $\Delta'_N$ for the same edge when the two sources are neighbours in the middle of one side. It decays exponentially: the path joining them stays near that side.}
+\label{fig:same}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=6.2cm,ylabel={$\Delta_N(y)$},legend pos=north east,xlabel={height $y$ of the edge}]
+\addplot[blue!75,mark=*] coordinates {(-3.5,0.0081826165) (-2.5,0.030099059) (-1.5,0.076398804) (-0.5,0.13371363) (0.5,0.13371363) (1.5,0.076398804) (2.5,0.030099059) (3.5,0.0081826165)};
+\addlegendentry{$N=4$}
+\addplot[red!75!black,mark=square*] coordinates {(-6.5,0.0010651781) (-5.5,0.0038607055) (-4.5,0.010571059) (-3.5,0.024719779) (-2.5,0.049404311) (-1.5,0.081751338) (-0.5,0.10718414) (0.5,0.10718414) (1.5,0.081751338) (2.5,0.049404311) (3.5,0.024719779) (4.5,0.010571059) (5.5,0.0038607055) (6.5,0.0010651781)};
+\addlegendentry{$N=7$}
+\addplot[black,mark=triangle*] coordinates {(-9.5,0.00016426923) (-8.5,0.00059108355) (-7.5,0.0016374151) (-6.5,0.0040342635) (-5.5,0.0090647082) (-4.5,0.01851352) (-3.5,0.03392391) (-2.5,0.054812632) (-1.5,0.076630754) (-0.5,0.091107605) (0.5,0.091107605) (1.5,0.076630754) (2.5,0.054812632) (3.5,0.03392391) (4.5,0.01851352) (5.5,0.0090647082) (6.5,0.0040342635) (7.5,0.0016374151) (8.5,0.00059108355) (9.5,0.00016426923)};
+\addlegendentry{$N=10$}
+\end{axis}
+\end{tikzpicture}
+}
+\caption{The same difference for all vertical edges of the middle column, two opposite sources, $\beta=0.3$. The distribution widens as $N$ grows, as it should for a path which wanders a distance of order $\sqrt N$.}
+\label{fig:profile}
+\end{minipage}
+\end{figure}

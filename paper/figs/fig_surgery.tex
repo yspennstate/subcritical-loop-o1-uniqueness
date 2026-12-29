@@ -1,0 +1,26 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {0,...,4} \foreach \j in {0,...,4} \fill[black!25] (\i,\j) circle (1.4pt);
+\draw[black!45,dashed] (-0.35,-0.35) rectangle (4.35,4.35);
+\node at (4.0,4.65) {$Q_z$};
+\draw[red!80!black,line width=1.4pt] (-1,1) -- (0,1);
+\draw[blue!70,line width=1.4pt] (4,3) -- (5,3);
+\draw[red!80!black,line width=1.4pt] (0,1) -- (1,1) -- (1,2) -- (2,2);
+\draw[blue!70,line width=1.4pt] (4,3) -- (4,2) -- (3,2);
+\draw[line width=2pt] (2,2) -- (3,2);
+\draw[red!80!black,line width=1pt] plot[smooth] coordinates {(-1,1) (-1.6,0.5) (-2.1,1.1) (-2.9,0.8)};
+\draw[blue!70,line width=1pt] plot[smooth] coordinates {(5,3) (5.6,3.4) (6.1,2.8) (6.9,3.2)};
+\foreach \p in {(-2.9,0.8),(6.9,3.2),(-1,1),(5,3),(0,1),(4,3),(2,2),(3,2)} \fill \p circle (2pt);
+\node[left] at (-2.9,0.8) {$a$};
+\node[right] at (6.9,3.2) {$b$};
+\node[above left] at (-0.95,1.0) {$p_a$};
+\node[below right] at (0,1) {$q_a$};
+\node[below right] at (4.9,3.0) {$p_b$};
+\node[above left] at (4,3) {$q_b$};
+\node[above] at (2,2) {$z$};
+\node[below] at (2.5,2) {$e_z$};
+\end{tikzpicture}
+\caption{The surgery of Lemma~\ref{lem:surgery}, drawn for $d=2$. Outside the box $Q_z$ the two clusters are those of $a$ and $b$ without the edges which touch $Q_z$. Inside, everything is closed except two disjoint paths to the ends of $e_z$ and the edge $e_z$ itself, which is then pivotal.}
+\label{fig:surgery}
+\end{figure}

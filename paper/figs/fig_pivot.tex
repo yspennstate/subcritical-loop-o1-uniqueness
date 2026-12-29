@@ -1,0 +1,23 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\foreach \s in {0,6.4}{
+\begin{scope}[xshift=\s cm]
+\draw[blue!70,line width=1.1pt] plot[smooth] coordinates {(0,0) (0.5,0.55) (1.1,-0.2) (1.6,0.3) (2,0.2)};
+\draw[red!80!black,line width=1.1pt] plot[smooth] coordinates {(2.8,0.2) (3.3,-0.35) (3.9,0.3) (4.4,-0.25) (4.8,0)};
+\draw[blue!70] (1.1,-0.2)--(1.2,-0.75)--(0.6,-0.85);
+\draw[red!80!black] (3.9,0.3)--(3.8,0.85)--(4.45,0.95);
+\fill (0,0) circle (2pt) node[left] {$a$};
+\fill (4.8,0) circle (2pt) node[right] {$b$};
+\fill (2,0.2) circle (2pt) node[above] {$u$};
+\fill (2.8,0.2) circle (2pt) node[above] {$v$};
+\end{scope}}
+\draw[line width=1.8pt] (2,0.2)--(2.8,0.2);
+\node[below] at (2.4,0.1) {$e$};
+\draw[dashed,black!45] (8.4,0.2)--(9.2,0.2);
+\node at (2.4,-1.45) {$\omega\in\mathsf P_e$};
+\node at (8.8,-1.45) {$\omega\setminus\{e\}\in\mathsf X$};
+\end{tikzpicture}
+\caption{The map in the proof of Lemma~\ref{lem:piv}. Left: $a$ and $b$ are joined through $e$ and not otherwise. Right: with $e$ closed, $a$ is joined to $u$, $b$ is joined to $v$, and $a$ is not joined to $b$.}
+\label{fig:pivot}
+\end{figure}

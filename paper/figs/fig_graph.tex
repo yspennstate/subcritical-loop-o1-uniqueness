@@ -1,0 +1,21 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.45cm]
+\foreach \h in {-1,0,1,2} \draw (-2.4,\h) -- (2.4,\h);
+\foreach \k in {-2,...,2} \draw (\k,-1.4) -- (\k,2.4);
+\draw[red!80!black,line width=1.6pt] (2,0) -- (2,1);
+\draw[blue!70,line width=1.6pt,dashed] (2,1) -- (0,1) -- (0,0) -- (2,0);
+\foreach \k in {-2,...,2} \foreach \h in {-1,0,1,2} \fill (\k,\h) circle (1.8pt);
+\foreach \h in {0,1} {
+  \foreach \i in {1,2,3} { \fill (1,\h+\i/4) circle (1.1pt); \fill (-1,\h+\i/4) circle (1.1pt); }
+  \foreach \i in {1,...,6} { \fill (2,\h+\i/7) circle (1.1pt); \fill (-2,\h+\i/7) circle (1.1pt); }
+}
+\fill (1,2.25) circle (1.1pt); \fill (-1,2.25) circle (1.1pt);
+\foreach \i in {1,2} { \fill (2,2+\i/7) circle (1.1pt); \fill (-2,2+\i/7) circle (1.1pt); }
+\foreach \k in {-2,...,2} \node[below] at (\k,-1.4) {$\k$};
+\foreach \h in {-1,0,1,2} \node[left] at (-2.4,\h) {$\h$};
+\node[red!80!black,right] at (2,0.5) {$P_{2,0}$};
+\end{tikzpicture}
+\caption{The graph $G$ near the origin, with columns $k$ and rows $h$. The vertical edge from $(k,h)$ to $(k,h+1)$, $h\ge0$, is a path of $3|k|+1$ edges; below row $0$ the lattice is unchanged. Heavy line: the path $P_{2,0}$. Dashed: the other $2\cdot2+1=5$ edges of the cycle $\gamma$ in the proof of Theorem~\ref{thm:graph}, which go round through the column $k=0$.}
+\label{fig:graph}
+\end{figure}

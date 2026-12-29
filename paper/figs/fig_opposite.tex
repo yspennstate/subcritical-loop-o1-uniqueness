@@ -1,0 +1,40 @@
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=6.2cm,xlabel={$N$},ylabel={$\Delta_N$},xmode=log,ymode=log,legend columns=2,legend style={at={(0.5,0.03)},anchor=south},ymin=0.025,log ticks with fixed point,xtick={1,2,4,6,10},ytick={0.06,0.08,0.1,0.15}]
+\addplot[blue!75,mark=*] coordinates {(1,0.062481208) (2,0.099376172) (3,0.11060429) (4,0.11061916) (5,0.10672457) (6,0.10182003) (7,0.096944367) (8,0.092429763) (9,0.088350192) (10,0.084689567)};
+\addlegendentry{$\beta=0.20$}
+\addplot[red!75!black,mark=square*] coordinates {(1,0.10681142) (2,0.14567207) (3,0.14389687) (4,0.13371363) (5,0.12343956) (6,0.11459275) (7,0.10718414) (8,0.10095869) (9,0.095666108) (10,0.091107605)};
+\addlegendentry{$\beta=0.30$}
+\addplot[black,mark=triangle*] coordinates {(1,0.12284937) (2,0.15577946) (3,0.14766076) (4,0.13414759) (5,0.12207542) (6,0.11213864) (7,0.10401237) (8,0.097296634) (9,0.091667643) (10,0.086882438)};
+\addlegendentry{$\beta=0.35$}
+\addplot[dashed,black!60] coordinates {(2,0.20506097) (3,0.16743158) (4,0.145) (5,0.12969194) (6,0.118392) (7,0.1096097) (8,0.10253048) (9,0.096666667) (10,0.091706052)};
+\addlegendentry{$0.29\,N^{-1/2}$}
+\end{axis}
+\end{tikzpicture}
+}
+\caption{Exact values in $[-N,N]^2$ of $\Delta_N$, the probability that the middle edge belongs to the configuration with two opposite sources, minus the same probability without sources. Double logarithmic scale.}
+\label{fig:opposite}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=6.2cm,xlabel={$N$},ylabel={$\sqrt N\,\Delta_N$},legend pos=south east]
+\addplot[blue!75,mark=*] coordinates {(1,0.062481208) (2,0.14053913) (3,0.19157226) (4,0.22123832) (5,0.2386434) (6,0.24940711) (7,0.25649069) (8,0.26143085) (9,0.26505058) (10,0.26781193)};
+\addlegendentry{$\beta=0.20$}
+\addplot[red!75!black,mark=square*] coordinates {(1,0.10681142) (2,0.20601142) (3,0.24923668) (4,0.26742726) (5,0.27601926) (6,0.28069377) (7,0.28358258) (8,0.28555429) (9,0.28699832) (10,0.28810755)};
+\addlegendentry{$\beta=0.30$}
+\addplot[black,mark=triangle*] coordinates {(1,0.12284937) (2,0.22030543) (3,0.25575594) (4,0.26829518) (5,0.27296895) (6,0.27468246) (7,0.27519088) (8,0.27519644) (9,0.27500293) (10,0.27474639)};
+\addlegendentry{$\beta=0.35$}
+\end{axis}
+\end{tikzpicture}
+}
+\caption{The same numbers multiplied by $\sqrt N=N^{(d-1)/2}$. They change little from $N=6$ on, as they should if the power in Theorem~\ref{thm:main} is the right one for this pair of sources.}
+\label{fig:scaled}
+\end{minipage}
+\end{figure}

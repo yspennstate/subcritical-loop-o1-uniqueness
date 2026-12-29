@@ -1,0 +1,17 @@
+31 edges, 4096 configurations for each source set
+no sources               x=0.2: parity violations 0, paths over the bound 0, largest probability/bound 0.000
+no sources               x=0.7: parity violations 0, paths over the bound 0, largest probability/bound 0.174
+no sources               x=0.97: parity violations 0, paths over the bound 0, largest probability/bound 0.484
+top and bottom, middle   x=0.2: parity violations 0, paths over the bound 0, largest probability/bound 0.003
+top and bottom, middle   x=0.7: parity violations 0, paths over the bound 0, largest probability/bound 0.265
+top and bottom, middle   x=0.97: parity violations 0, paths over the bound 0, largest probability/bound 0.484
+top and bottom, corner   x=0.2: parity violations 0, paths over the bound 0, largest probability/bound 0.045
+top and bottom, corner   x=0.7: parity violations 0, paths over the bound 0, largest probability/bound 0.372
+top and bottom, corner   x=0.97: parity violations 0, paths over the bound 0, largest probability/bound 0.485
+four sources             x=0.2: parity violations 0, paths over the bound 0, largest probability/bound 0.002
+four sources             x=0.7: parity violations 0, paths over the bound 0, largest probability/bound 0.272
+four sources             x=0.97: parity violations 0, paths over the bound 0, largest probability/bound 0.485
+right side               x=0.2: parity violations 0, paths over the bound 0, largest probability/bound 0.760
+right side               x=0.7: parity violations 0, paths over the bound 0, largest probability/bound 0.387
+right side               x=0.97: parity violations 0, paths over the bound 0, largest probability/bound 0.484
+all checks passed

@@ -1,0 +1,39 @@
+\section{A graph with one end and many Gibbs measures}\label{sec:graph}
+
+Gibbs measures of the loop model on a locally finite graph are defined as on $\Z^d$. \phantomsection\label{n:graph}Let $G$ be obtained from $\Z^2$ as follows. For every $k\in\Z$ and every $h\ge0$, replace the edge from $(k,h)$ to $(k,h+1)$ by a path $P_{k,h}$ of $3|k|+1$ edges (Figure~\ref{fig:graph}). The graph is planar, its degrees are at most four, and it has one end. It contains the half plane $\Z\times\{\dots,-1,0\}$, so its end is robust.
+
+\input{figs/fig_graph.tex}
+
+The idea is as follows. A path of the configuration may climb from row $h$ to row $h+1$ far from the origin. It then pays for a long vertical stretch, which it can avoid by going round through the column $k=0$. So the configuration contains only finitely many of the paths $P_{k,h}$ of a given height $h$. Local modifications cannot change the parity of their number.
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+\phantomsection\label{n:GN}Fix a sequence $\pi\in\{0,1\}^{\{0,1,2,\dots\}}$. For $N\ge1$ let $G_N$ be the finite part of $G$ over the box $B_N$. This is $B_N$ with its edges, where each edge from $(k,h)$ to $(k,h+1)$ with $0\le h<N$ is replaced by $P_{k,h}$. Put $\pi'_{-1}=0$, $\pi'_h=\pi_h$ for $0\le h<N$ and $\pi'_N=0$, and let
+\[
+A_N=\{(N,h):0\le h\le N,\ \pi'_h\neq\pi'_{h-1}\}.
+\]
+It is a set of even size on the right side of the box. Let $\eta$ be drawn from $\ell^{A_N}_{G_N,x}$. The interior vertices of $P_{k,h}$ have degree two and are not sources, so $\eta$ contains all of $P_{k,h}$ or none of it. Let $M_h$ be the number of $k$ with $P_{k,h}\subset\eta$.
+
+First, $M_h\equiv\pi_h$ modulo $2$ for $0\le h<N$. Indeed, take from each $P_{k,h}$ its edge at $(k,h+1)$. Removing these edges cuts $G_N$ into two parts, and one of them holds the rows above $h$. So the number of these edges which lie in $\eta$ has the parity of the number of sources above row $h$. That number is $\sum_{j=h+1}^N|\pi'_j-\pi'_{j-1}|\equiv\pi'_N-\pi'_h\equiv\pi_h$.
+
+Second, for $k\ne0$,
+\begin{equation}\label{eq:rung}
+\ell^{A_N}_{G_N,x}\bigl(P_{k,h}\subset\eta\bigr)\le x^{|k|}.
+\end{equation}
+Let $\gamma$ be the cycle made of $P_{k,h}$, the edge $P_{0,h}$, and the $|k|$ edges of each of the rows $h$ and $h+1$ which join the columns $0$ and $k$. Besides $P_{k,h}$ it has $2|k|+1$ edges. If $P_{k,h}\subset\eta$, then $\eta\triangle\gamma$ has the same sources, does not contain $P_{k,h}$, and
+\[
+|\eta\triangle\gamma|\le|\eta|-(3|k|+1)+(2|k|+1)=|\eta|-|k|.
+\]
+The map $\eta\mapsto\eta\triangle\gamma$ is injective, so summing the weights gives \eqref{eq:rung}.
+
+Now let $\mu_\pi$ be a limit point of $\ell^{A_N}_{G_N,x}$ as $N\to\infty$. The sources go to infinity, so $\mu_\pi$ is carried by the even sets. It is a Gibbs measure, since the conditions which define one involve finitely many edges at a time. By \eqref{eq:rung} and the Borel--Cantelli lemma, $M_h$ is finite $\mu_\pi$-almost surely. Let $M_h(K)$ count the $k$ with $|k|\le K$ and $P_{k,h}\subset\eta$. For $N>\max\{K,h\}$, the first step and \eqref{eq:rung} give
+\[
+\ell^{A_N}_{G_N,x}\bigl(M_h(K)\equiv\pi_h\bigr)\ge1-2\sum_{k>K}x^k.
+\]
+The event depends on finitely many edges, so the bound holds for $\mu_\pi$ too. Letting $K\to\infty$ we see that $M_h\equiv\pi_h$ almost surely.
+
+Let $\mathsf E_\pi$ be the event that for all $h\ge0$ the number $M_h$ is finite with $M_h\equiv\pi_h$. These events are disjoint for different $\pi$, and $\mu_\pi(\mathsf E_\pi)=1$. The Gibbs measures form a compact convex set. By Choquet's theorem $\mu_\pi$ is an average of extremal ones, so some extremal Gibbs measure gives $\mathsf E_\pi$ the probability one. There are uncountably many sequences $\pi$.
+\end{proof}
+
+At $x=1$ the model on $G$ has one Gibbs measure, since $G$ has one end \cite[Corollary 3.17]{HKK}. The paths $P_{k,h}$ are then not suppressed: infinitely many of them at every height are used, and $M_h$ has no parity.
+
+The theorem also covers $x<x_c(\Z^2)=\sqrt2-1$. Summing out the spins inside the paths turns the Ising model on $G$ into one on $\Z^2$ with couplings at most $\beta$. So its correlations between the vertices of $\Z^2$ are at most those on $\Z^2$ and decay exponentially, while the loop model on $G$ has uncountably many states. Uniqueness below the critical point, as in Theorem~\ref{thm:main}, is therefore not a consequence of planarity and bounded degree.

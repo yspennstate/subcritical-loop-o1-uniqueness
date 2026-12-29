@@ -1,0 +1,10 @@
+L=4 W=3 x=0.15 lines=[0]: P(odd)=0.500000000000  max ratio 3.2260 <= 12.5546 <= 18.8562  max lhs/rhs in (2) 0.9543
+L=4 W=3 x=0.35 lines=[0]: P(odd)=0.500000000000  max ratio 1.3047 <= 4.1593 <= 8.0812  max lhs/rhs in (2) 0.7535
+L=4 W=3 x=0.7 lines=[0]: P(odd)=0.500000000000  max ratio 1.0041 <= 2.8406 <= 4.0406  max lhs/rhs in (2) 0.8044
+L=6 W=3 x=0.15 lines=[0]: P(odd)=0.499999999996  max ratio 3.2258 <= 9.9585 <= 13.3333  max lhs/rhs in (2) 0.9755
+L=6 W=3 x=0.35 lines=[0]: P(odd)=0.500000000000  max ratio 1.3034 <= 3.1355 <= 5.7143  max lhs/rhs in (2) 0.7619
+L=6 W=3 x=0.7 lines=[0]: P(odd)=0.500000000000  max ratio 1.0041 <= 2.0087 <= 2.8571  max lhs/rhs in (2) 0.7408
+L=4 W=4 x=0.15 lines=[0]: P(odd)=0.500000000001  max ratio 3.2555 <= 17.9354 <= 26.6667  max lhs/rhs in (2) 0.9549
+L=4 W=4 x=0.35 lines=[0]: P(odd)=0.500000000000  max ratio 1.3155 <= 5.9369 <= 11.4286  max lhs/rhs in (2) 0.7582
+L=4 W=4 x=0.7 lines=[0]: P(odd)=0.500000000000  max ratio 1.0040 <= 4.0166 <= 5.7143  max lhs/rhs in (2) 0.8173
+L=4 W=4 x=0.35 lines=[0, 1, 2]: P(odd)=0.500000000000  max ratio 1.2072 <= 9.6756 <= 93.2945  max lhs/rhs in (2) 0.5936

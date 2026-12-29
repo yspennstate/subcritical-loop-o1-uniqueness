@@ -1,0 +1,24 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\draw[thick] (-2,-2) rectangle (2,2);
+\fill (0,0) circle (1.5pt) node[below left] {$0$};
+\fill (2,0.6) circle (2pt) node[right] {$a_1$};
+\fill (0.3,2) circle (2pt) node[above] {$a_2$};
+\draw[->] (0,0)--(2,0.6); \draw[->] (0,0)--(0.3,2);
+\draw[dashed] (2,0.6)--(0.3,2);
+\node at (0,-2.5) {gain of order $N$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[thick] (-2,-2) rectangle (2,2);
+\fill (0,0) circle (1.5pt) node[below] {$0$};
+\fill (2,0.6) circle (2pt) node[right] {$a_1$};
+\fill (-2,-0.6) circle (2pt) node[left] {$a_2$};
+\draw[->] (0,0)--(2,0.6); \draw[->] (0,0)--(-2,-0.6);
+\node at (0,-2.5) {antipodal: no gain};
+\end{scope}
+\end{tikzpicture}
+\caption{The gain $\xi(a_1)+\xi(a_2)-\xi(a_1-a_2)$ is of order $N$ unless $a_2$ points almost opposite to $a_1$. Among three points on the boundary at least one pair is not almost opposite (Lemma~\ref{lem:three}).}
+\label{fig:gain}
+\end{figure}

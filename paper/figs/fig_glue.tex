@@ -1,0 +1,19 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\fill[black!8] (-1.6,-1.6) rectangle (1.6,1.6); \draw (-1.6,-1.6) rectangle (1.6,1.6);
+\node at (0,0) {$B_r$};
+\foreach \p in {(-1.6,0.9),(-1.6,0.2),(-0.7,1.6)} \fill[red!80!black] \p circle (2.4pt);
+\foreach \p in {(1.6,-0.6),(0.8,-1.6)} \fill[red!80!black] \p circle (2.4pt);
+\foreach \p in {(0.5,1.6),(1.6,0.8),(-1.6,-0.9),(-0.8,-1.6)} \fill[blue!70] \p circle (2.4pt);
+\draw[red!80!black,dashed,thick] (-1.6,0.2) .. controls (-2.5,0.3) and (-2.5,0.8) .. (-1.6,0.9);
+\draw[red!80!black,dashed,thick] (-1.6,0.9) .. controls (-2.4,1.8) and (-1.5,2.4) .. (-0.7,1.6);
+\draw[red!80!black,dashed,thick] (1.6,-0.6) .. controls (2.6,-1.3) and (1.7,-2.4) .. (0.8,-1.6);
+\draw[blue!70,dashed,thick] (0.5,1.6) .. controls (1.0,2.5) and (2.5,1.6) .. (1.6,0.8);
+\draw[blue!70,dashed,thick] (-1.6,-0.9) .. controls (-2.5,-1.4) and (-1.6,-2.4) .. (-0.8,-1.6);
+\node[red!80!black] at (-2.5,1.6) {$g_1$};
+\node[red!80!black] at (2.4,-1.8) {$g_2$};
+\end{tikzpicture}
+\caption{The graph $H$ of Lemma~\ref{lem:inside}: the box $B_r$ with those boundary vertices identified which lie in the same cluster of $\omega$ outside. The odd classes $g_1,g_2$ become the sources of the loop model on $H$.}
+\label{fig:glue}
+\end{figure}

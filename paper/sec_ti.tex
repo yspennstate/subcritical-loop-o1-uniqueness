@@ -1,0 +1,96 @@
+\section{Translation invariant measures and weighted sources}\label{sec:ti}
+
+\phantomsection\label{n:ti}In this section $x\in(0,1)$ is arbitrary, $\beta$ is given by $x=\tanh\beta$ and $p=2x/(1+x)$. There is only one random cluster measure $\phi$ on $\Z^d$ with cluster weight $2$ and parameter $p$, at every temperature \cite[Corollary 3]{Raoufi}; it is the limit of the free measures $\phi_{B_N,p}$ and also of the wired ones $\phi^1_{B_N,p}$. Let $\zeta$ contain each edge of $\Z^d$ with probability $x$, independently of everything else. By \eqref{eq:coupling} with no sources, for every finite set $\Lambda$ of edges of $B_N$,
+\[
+\ell^\emptyset_{B_N,x}(\eta\cap\Lambda=\emptyset)\,(1-x)^{|\Lambda|}=\phi_{B_N,p}(\text{all edges of $\Lambda$ are closed}).
+\]
+So $\ell^\emptyset_{B_N,x}$ has a limit $\lm$ at every $x$, with $\eta\cup\zeta$ distributed as $\phi$. It is translation invariant, and it is a Gibbs measure, since the conditions which define one involve finitely many edges at a time. For $x<x_c$ it is the measure of Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:ti}
+\phantomsection\label{n:prop}Let $d\ge2$, $0<x<1$, and let $\mu$ be a Gibbs measure of the loop $O(1)$ model on $\Z^d$.
+\begin{enumerate}
+\item For every finite set $\Lambda$ of edges, $\mu(\eta\cap\Lambda=\emptyset)\le\lm(\eta\cap\Lambda=\emptyset)$.
+\item If $\mu$ is translation invariant, then $\mu=\lm$.
+\item Suppose that for $\eta$ drawn from $\mu$, almost surely, the edges of $\eta\cup\zeta$ outside $E(B_r)$ form at most one infinite cluster, for every $r$. Then $\mu=\lm$.
+\item For every event $\mathsf E$ which depends on finitely many edges,
+\[
+\frac1{|B_N|}\sum_{v\in B_N}\bigl|\mu(\mathsf E+v)-\lm(\mathsf E)\bigr|\to0\qquad(N\to\infty),
+\]
+where $\mathsf E+v$ is the translate of $\mathsf E$ by $v$.
+\end{enumerate}
+\end{proposition}
+
+For $x\ne x_c$ all of this follows from Theorem~\ref{thm:main} and \cite[Theorem 1.1]{HK}, and the point is $x=x_c$. Part 2 is proved in the way of Lebowitz \cite{Leb} for Ising states, from an order between two measures and the differentiability of the free energy. Pfister \cite{Pfi} described the translation invariant equilibrium states of ferromagnetic abelian lattice systems at the temperatures where the free energy is differentiable, and the gauge theory dual to the loop model is such a system. Part 3 is a companion to \cite[Proposition A.4]{HK}, which says that a Gibbs measure under which $\eta$ does not percolate is $\lm$. Part 4 says that a second Gibbs measure, should there be one, looks like $\lm$ in a window placed anywhere outside a set of positions of density zero. It could not be absolutely continuous with respect to $\lm$: Hansen and Klausen have shown that $\lm$ is trivial on the tail $\sigma$-field \cite[proof of Lemma 2.1]{HKend}, so it is an extreme Gibbs measure \cite[Theorem 7.7]{Georgii}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:ti}]
+Adding $\zeta$ to a sample of $\mu$ gives a measure which always lies above $\phi$, and in parts 2 and 3 the task is to see that it is no larger. Let $\mu^*$ be the law of $\omega=\eta\cup\zeta$ when $\eta$ has law $\mu$. Given $\eta$ outside $E(B_N)$, the law of $\eta\cap E(B_N)$ under $\mu$ is $\ell^A_{B_N,x}$, where $A\subset\sph_N$ consists of the vertices of odd degree of $\eta\setminus E(B_N)$. So by \eqref{eq:coupling} the law of $\omega\cap E(B_N)$ under $\mu^*$ is an average over $A$ of $\phi_{B_N,p}(\,\cdot\mid\mathsf F_A)$. The event $\mathsf F_A$ is increasing, so by the FKG inequality each of these measures dominates $\phi_{B_N,p}$. Letting $N\to\infty$ we see that $\mu^*$ dominates $\phi$. Since
+\begin{equation}\label{eq:void}
+\mu^*(\text{all edges of $\Lambda$ are closed})=\mu(\eta\cap\Lambda=\emptyset)\,(1-x)^{|\Lambda|},
+\end{equation}
+and the same holds for $\lm$ and $\phi$, part 1 follows.
+
+2. Let $A\subset\sph_N$ have even size. The vertices of $\sph_N$ with the edges between them form a connected graph, and a spanning tree of it contains a set $\gamma$ of edges with $\src\gamma=A$. The map $\eta\mapsto\eta\triangle\gamma$ takes the sets without sources in $B_N$ onto those with sources $A$, and changes $|\eta|$ by at most $|\sph_N|$. Hence $x^{|\sph_N|}\le Z^A_{B_N}/Z^\emptyset_{B_N}\le x^{-|\sph_N|}$. Write $\tau=\log x$ and
+\[
+\mathfrak p_N(\tau)=\frac{\log Z^A_{B_N}}{|E(B_N)|},
+\]
+where $A$ may depend on $N$. By the high temperature expansion the partition function of the Ising model is $2^{|B_N|}(\cosh\beta)^{|E(B_N)|}Z^\emptyset_{B_N}$, and the free energy of the Ising model is differentiable at every $\beta$ \cite[Corollary 2]{Raoufi}. Therefore $\mathfrak p_N$ converges to a limit $\mathfrak p$ which is differentiable and does not depend on the choice of $A$. The functions $\mathfrak p_N$ are convex, and $\mathfrak p_N'(\tau)$ is the mean of $|\eta|/|E(B_N)|$ under $\ell^A_{B_N,x}$. Derivatives of convex functions converge to the derivative of the limit where it has one. So this mean tends to $\mathfrak p'(\tau)$, uniformly in $A$. Averaging over $A$, the mean of $|\eta\cap E(B_N)|/|E(B_N)|$ under $\mu$ tends to $\mathfrak p'(\tau)$, and the same is true under $\lm$. Now let $h_1,\dots,h_d$ be the edges from $0$ to the $d$ unit vectors. The box has the same number of edges in each direction, so translation invariance gives
+\[
+\sum_{i=1}^d\mu(h_i\in\eta)=\sum_{i=1}^d\lm(h_i\in\eta).
+\]
+By part 1, $\mu(h_i\in\eta)\ge\lm(h_i\in\eta)$ for each $i$, so they are equal. Then $\mu^*$ dominates $\phi$, and by \eqref{eq:void} and translation invariance every edge is open with the same probability under the two. In a monotone coupling of them the configurations agree at every edge almost surely. So $\mu^*=\phi$, and \eqref{eq:void} gives $\mu=\lm$.
+
+3. By part 1 it is enough to show that $\phi$ dominates $\mu^*$. Fix $r<N$ and let $\mathsf M_{r,N}$ be the event that two different clusters of $\omega\cap(E(B_N)\setminus E(B_r))$ join $\sph_r$ to $\sph_N$. Condition on $\eta$ outside $E(B_N)$, which fixes $A$, and on $\omega\cap(E(B_N)\setminus E(B_r))$, and suppose that $\mathsf M_{r,N}$ fails. A cluster of this outer configuration which does not reach $\sph_r$ is a cluster of $\omega\cap E(B_N)$ whatever happens inside, so it has an even number of points of $A$. At most one outer cluster which reaches $\sph_r$ has points of $A$, and since $|A|$ is even it then has an even number of them too. So $\mathsf F_A$ holds for every configuration inside $B_r$, and the conditional law of $\omega\cap E(B_r)$ is the random cluster measure on $B_r$ with the boundary condition given by the outer configuration. It is dominated by $\phi^1_{B_r,p}$. Hence, for an increasing event $\mathsf G$ of edges of $B_r$,
+\[
+\mu^*(\mathsf G)\le\phi^1_{B_r,p}(\mathsf G)+\mu^*(\mathsf M_{r,N}).
+\]
+If $\mathsf M_{r,N}$ occurs for infinitely many $N$, then for some $a,a'\in\sph_r$ the outer clusters of $a$ and $a'$ are different for infinitely many $N$, hence different in $\Z^d$ without $E(B_r)$, and both are infinite. By assumption this has probability $0$, so $\mu^*(\mathsf M_{r,N})\to0$ as $N\to\infty$. Letting then $r\to\infty$ with $\mathsf G$ fixed gives $\mu^*(\mathsf G)\le\phi(\mathsf G)$.
+
+4. The averages over $v\in B_N$ of the translates $\mu(\,\cdot+v)$ are Gibbs measures, and every limit of a subsequence of them is a translation invariant Gibbs measure, since a fixed translate of $B_N$ differs from $B_N$ in a vanishing fraction of its vertices. So by part 2 the averages converge to $\lm$. Take first $\mathsf E=\{\eta\cap\Lambda=\emptyset\}$ with $\Lambda$ finite. By part 1, applied to the translates of $\Lambda$, and the translation invariance of $\lm$, the differences $\lm(\mathsf E)-\mu(\mathsf E+v)$ are nonnegative, and their averages over $v\in B_N$ tend to $0$. This is the claim for these events. By inclusion and exclusion the indicator of an event which depends only on the edges of $\Lambda$ is a linear combination of the indicators of the events $\{\eta\cap\Lambda'=\emptyset\}$ with $\Lambda'\subset\Lambda$, and part 4 follows.
+\end{proof}
+
+\subsection{Weighted sources on the boundary}\label{sec:soft}
+\phantomsection\label{n:soft}A boundary condition in Theorem~\ref{thm:main} fixes which vertices of $\sph_N$ are odd. One can also let each of them be odd or even and give the odd ones a weight $\lambda_v$. For $\lambda\colon\sph_N\to[0,\infty)$ let $\mathsf m^\lambda_N$ be the probability measure on the sets $\eta$ of edges of $B_N$ with $\src\eta\subset\sph_N$ which gives $\eta$ a weight proportional to $x^{|\eta|}\prod_{v\in\src\eta}\lambda_v$. Thus $\lambda=0$ gives $\ell^\emptyset_{B_N,x}$, $\lambda=1$ gives the wired measure, in which all of $\sph_N$ counts as one vertex, and in general $\mathsf m^\lambda_N$ is an average of the measures $\ell^A_{B_N,x}$. Below the weights may change with $N$, and we then write $\lambda^{(N)}$.
+
+\begin{proposition}\label{prop:soft}
+Let $d\ge2$ and $0<x\le x_c$, and let $\lambda^{(N)}\colon\sph_N\to[0,\infty)$ be weights which are bounded uniformly in $N$. Then $\mathsf m^{\lambda^{(N)}}_N$ converges to $\lm$ as $N\to\infty$.
+\end{proposition}
+
+For $x<x_c$ this follows from Theorem~\ref{thm:main}, so again the point is $x=x_c$. The proposition does not decide uniqueness there: a measure $\ell^A_{B_N,x}$ with one nonempty set of sources is the limit of $\mathsf m^\lambda_N$ as the weights on $A$ tend to infinity while the others vanish, and the proposition needs bounded weights. For $\lambda_v\le1$ the weights are those of an Ising model with nonnegative fields on $\sph_N$, and the claim follows from Griffiths' inequalities and the continuity of the magnetisation. Larger weights correspond to complex fields. These are reached by analytic continuation with the theorem of Lee and Yang \cite{LY}, in the way in which Lebowitz and Penrose used it \cite{LP}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:soft}]
+\phantomsection\label{n:softxi}Let $V$ be the set of vertices of $B_N$. For complex numbers $\lambda_v$, $v\in V$, put
+\[
+\Xi(\lambda)=\Bigl\langle\prod_{v\in V}(1+\lambda_v\sigma_v)\Bigr\rangle_{B_N}=\sum_{A\subset V}\corr{\sigma_A}_{B_N}\prod_{v\in A}\lambda_v ,
+\]
+and for $S\subset V$ put $\corr{\sigma_S}^\lambda=\bigl\langle\sigma_S\prod_v(1+\lambda_v\sigma_v)\bigr\rangle_{B_N}/\Xi(\lambda)$ when $\Xi(\lambda)\ne0$. Since $1+\lambda_v\sigma_v$ is $1+\lambda_v$ times $1$ or $(1-\lambda_v)/(1+\lambda_v)$, according to the sign of $\sigma_v$, $\Xi(\lambda)$ is $\prod_v(1+\lambda_v)$ times the partition function of the Ising model written in the fugacities $(1-\lambda_v)/(1+\lambda_v)$, up to a positive factor. By the theorem of Lee and Yang \cite{LY} it does not vanish when all the fugacities lie in the open unit disc, that is, when $\mathrm{Re}\,\lambda_v>0$ for every $v$. By Hurwitz's theorem, and since $\Xi(\lambda)\ge1$ when all $\lambda_v\ge0$, it follows that $\Xi(\lambda)\ne0$ if for every $v$ either $\mathrm{Re}\,\lambda_v>0$ or $\lambda_v=0$.
+
+\phantomsection\label{n:softe}Write $\sigma_e$ for the product of the two spins at the ends of an edge $e$. For a function $\lambda$ on $\sph_N$, extended by $0$, the normalisation of $\mathsf m^\lambda_N$ is $\Xi(\lambda)$ up to a factor which does not depend on $\lambda$. Let $F$ be a set of edges of $B_N$ and $T\subset F$. Using $(1+x\sigma_e)^{-1}=(1-x\sigma_e)/((1-x)(1+x))$ in the high temperature expansion, we get
+\begin{equation}\label{eq:marg}
+\mathsf m^\lambda_N(\eta\cap F=T)=\frac{x^{|T|}}{((1-x)(1+x))^{|F|}}\sum_{F'\subset F}(-x)^{|F'|}\,\corr{\sigma_{\src T\triangle\src F'}}^\lambda .
+\end{equation}
+The same formula with $\lambda=0$ holds for $\ell^\emptyset_{B_N,x}$, whose limit is $\lm$, and $\corr{\sigma_S}^0=\corr{\sigma_S}_{B_N}\to\corr{\sigma_S}$. So it is enough to show that $\corr{\sigma_S}^{\lambda^{(N)}}\to\corr{\sigma_S}$ for every finite $S\subset\Z^d$.
+
+\phantomsection\label{n:softR}Fix $S$, take $N$ so large that $S\subset B_{N-1}$, and write $\lambda$ for $\lambda^{(N)}$. We may assume $\lambda\ne0$. Let $\mathbb H=\{t:\mathrm{Re}\,t>0\}$, and for $U\subset S$ and $t\in\mathbb H$ let $R_U(t)=\corr{\sigma_U}^{t\lambda}$, which is holomorphic on $\mathbb H$. We write $R_u$, $R_v$ and $R_{uv}$ for $R_{\{u\}}$, $R_{\{v\}}$ and $R_{\{u,v\}}$, and it is $R_S$ that we have to follow. Let $t_0>0$ be such that $t_0\lambda^{(N)}\le1$ for all $N$.
+
+For $0<t\le t_0$ the numbers $t\lambda_v$ lie in $[0,1]$, and $R_U(t)$ is the expectation of $\sigma_U$ in the Ising model on $B_N$ with the nonnegative, possibly infinite, external fields on $\sph_N$ whose hyperbolic tangents are $t\lambda_v$. By Griffiths' inequalities it lies between the expectations with free and with plus boundary condition. Both tend to $\corr{\sigma_U}$ as $N\to\infty$, since for $\beta\le\beta_c$ the Ising model on $\Z^d$ has only one Gibbs state: at $\beta_c$ the spontaneous magnetisation vanishes, by \cite{Yang} for $d=2$ and \cite{ADCS} for $d\ge3$.
+
+Next we bound $R_U$ away from the real axis. Let $u\in S$, let $1_u$ be the indicator of $u$, and let $t\in\mathbb H$. For $\mathrm{Re}\,s>0$ we have $0\ne\Xi(t\lambda+s1_u)=\Xi(t\lambda)\,(1+sR_u(t))$, so $\mathrm{Re}\,R_u(t)\ge0$. Since $R_u(t)>0$ for small real $t>0$, the minimum principle gives $\mathrm{Re}\,R_u>0$ on $\mathbb H$.
+
+Now let $u\ne v$ in $S$. In the same way
+\[
+1+rR_u+sR_v+rsR_{uv}=\Xi(t\lambda+r1_u+s1_v)/\Xi(t\lambda)\ne0\qquad(\mathrm{Re}\,r>0,\ \mathrm{Re}\,s>0),
+\]
+where the functions on the left are taken at $t$. Suppose that $R_{uv}(t)<0$. The equation in $r$ and $s$ is solved by $r=-(1+sR_v)/(R_u+sR_{uv})$, and for purely imaginary $s$ the number $\mathrm{Re}\,\bigl[(1+sR_v)\,\overline{(R_u+sR_{uv})}\bigr]$ is $R_{uv}\,|s|^2\,\mathrm{Re}\,R_v$ plus terms of lower order in $|s|$. So it is negative when $|s|$ is large, where therefore $\mathrm{Re}\,r>0$, and by continuity this holds also for some $s$ with $\mathrm{Re}\,s>0$. This contradiction shows that $R_{uv}$ takes no negative value on $\mathbb H$. It is positive for small real $t>0$, so it does not take the value $0$ either, or else it would take negative values nearby by the open mapping theorem. So $\sqrt{R_{uv}}$, with the principal branch, is holomorphic on $\mathbb H$ and has positive real part.
+
+A holomorphic function on $\mathbb H$ with positive real part is bounded on compact sets in terms of its value at one point, by the Schwarz--Pick lemma. At $t=t_0$ we have $R_u,R_{uv}\in[0,1]$. So $R_u$ and $R_{uv}$ are bounded on compact subsets of $\mathbb H$, uniformly in $N$.
+
+\phantomsection\label{n:softpoly}Finally let $1_S$ be the indicator of $S$ and consider the polynomial
+\[
+\Xi_S(s)=\Xi(t\lambda+s1_S)/\Xi(t\lambda)=\sum_{U\subset S}s^{|U|}R_U(t).
+\]
+It does not vanish for $\mathrm{Re}\,s>0$, so $\Xi_S(s)=\prod_k(1+\chi_ks)$ with $\mathrm{Re}\,\chi_k\ge0$. Here $\sum_k\chi_k=\sum_uR_u(t)$ and $\sum_k\chi_k^2=\bigl(\sum_uR_u(t)\bigr)^2-2\sum_{u<v}R_{uv}(t)$ are bounded on compact subsets of $\mathbb H$, uniformly in $N$. Since $|1+\chi_ks|^2\le\exp(2\,\mathrm{Re}(\chi_ks)+|\chi_ks|^2)$ and $|\chi_k|^2=2(\mathrm{Re}\,\chi_k)^2-\mathrm{Re}\,(\chi_k^2)$, we get an inequality of Sz\'asz \cite{Szasz},
+\[
+|\Xi_S(s)|^2\le\exp\Bigl(2\,\mathrm{Re}\Bigl(s\sum_k\chi_k\Bigr)+|s|^2\Bigl(2\Bigl(\mathrm{Re}\sum_k\chi_k\Bigr)^2+\Bigl|\sum_k\chi_k^2\Bigr|\Bigr)\Bigr).
+\]
+Now $R_S(t)$ is the coefficient of $s^{|S|}$ in $\Xi_S$, so by Cauchy's inequality it is at most the maximum of $|\Xi_S(s)|$ on $|s|=1$. Thus the functions $R_S$ are bounded on compact subsets of $\mathbb H$, uniformly in $N$, and they converge to $\corr{\sigma_S}$ on $(0,t_0]$. By Vitali's theorem they converge to the constant $\corr{\sigma_S}$ on $\mathbb H$. At $t=1$ this is the claim.
+\end{proof}
