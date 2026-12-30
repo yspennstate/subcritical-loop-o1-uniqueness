@@ -1,5 +1,7 @@
 # Uniqueness of the Gibbs measure for the subcritical loop O(1) model
 
+Paper: [subcritical-loop-o1-uniqueness.pdf](paper/subcritical-loop-o1-uniqueness.pdf)
+
 Yitzchak Shmalo
 
 The paper proves that for every d >= 2 and every weight below the critical one the loop O(1) model on Z^d has
